@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Pesach Prep 2026</title>
+<style>
+  :root {
+    --primary: #1a237e;
+    --primary-light: #3949ab;
+    --accent: #c62828;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --orange: #e65100;
+    --orange-bg: #fff3e0;
+    --gray: #757575;
+    --gray-light: #f5f5f5;
+    --gray-border: #e0e0e0;
+    --white: #ffffff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.12);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-light);
+    color: #212121;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  /* Password Screen */
+  #auth-screen {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+  }
+
+  .auth-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 90%; max-width: 360px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+
+  .auth-card h1 {
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .auth-card p {
+    color: var(--gray);
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+
+  .auth-card input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--gray-border);
+    border-radius: 10px;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .auth-card input:focus {
+    border-color: var(--primary);
+  }
+
+  .auth-card .error {
+    color: var(--accent);
+    font-size: 14px;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .auth-card button {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .auth-card button:active {
+    background: var(--primary-light);
+  }
+
+  /* App Layout */
+  #app { display: none; }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    padding: 16px 20px 12px;
+    position: sticky; top: 0;
+    z-index: 100;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .header .subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+
+  .tab-bar {
+    display: flex;
+    background: var(--white);
+    position: sticky; top: 62px;
+    z-index: 99;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .tab-content {
+    display: none;
+    padding: 12px 12px 100px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .tab-content.active { display: block; }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .stat-chip.need { background: var(--orange-bg); color: var(--orange); }
+  .stat-chip.have { background: var(--green-bg); color: var(--green); }
+  .stat-chip.done { background: var(--green-bg); color: var(--green); }
+  .stat-chip.pending { background: var(--orange-bg); color: var(--orange); }
+
+  /* Inventory Items */
+  .item-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: opacity 0.3s;
+  }
+
+  .item-card.have {
+    opacity: 0.65;
+  }
+
+  .item-name {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .item-card.have .item-name {
+    text-decoration: line-through;
+    color: var(--gray);
+  }
+
+  .status-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 70px;
+    transition: all 0.2s;
+  }
+
+  .status-btn.need {
+    background: var(--orange-bg);
+    color: var(--orange);
+  }
+
+  .status-btn.have {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+
+  .qty-input {
+    width: 55px;
+    padding: 6px 8px;
+    border: 2px solid var(--orange);
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    background: var(--orange-bg);
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  .delete-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: none;
+    color: #bbb;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .delete-btn:active { color: var(--accent); }
+
+  /* Jobs */
+  .date-group {
+    margin-bottom: 16px;
+  }
+
+  .date-header {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    padding: 10px 4px 6px;
+    border-bottom: 2px solid var(--primary);
+    margin-bottom: 8px;
+    position: sticky;
+    top: 109px;
+    background: var(--gray-light);
+    z-index: 10;
+  }
+
+  .job-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+    transition: opacity 0.3s;
+  }
+
+  .job-card.done { opacity: 0.55; }
+
+  .job-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .job-checkbox {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-border);
+    background: var(--white);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-top: 2px;
+    transition: all 0.2s;
+  }
+
+  .job-checkbox.checked {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+
+  .job-title {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .job-card.done .job-title {
+    text-decoration: line-through;
+    color: var(--gray);
+  }
+
+  .job-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-left: 38px;
+  }
+
+  .assignee-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid var(--gray-border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .assignee-input:focus {
+    border-color: var(--primary-light);
+  }
+
+  .assignee-input::placeholder {
+    color: #bbb;
+  }
+
+  .job-delete-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: none;
+    color: #bbb;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .job-delete-btn:active { color: var(--accent); }
+
+  /* Add form */
+  .add-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--white);
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .add-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .add-input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 2px solid var(--gray-border);
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .add-input:focus {
+    border-color: var(--primary);
+  }
+
+  .add-date {
+    padding: 12px 10px;
+    border: 2px solid var(--gray-border);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    width: 130px;
+  }
+
+  .add-btn {
+    padding: 12px 20px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .add-btn:active {
+    background: var(--primary-light);
+  }
+
+  /* Loading */
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray);
+    font-size: 16px;
+  }
+
+  /* Responsive tweaks for larger screens */
+  @media (min-width: 640px) {
+    .tab-content { padding: 20px 20px 100px; }
+    .item-card, .job-card { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Password Screen -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <h1>Pesach Prep</h1>
+    <p>2026 Family Preparation Tracker</p>
+    <input type="password" id="password-input" placeholder="Enter password" autocomplete="off">
+    <div class="error" id="auth-error">Wrong password, try again</div>
+    <button onclick="tryLogin()">Enter</button>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app">
+  <div class="header">
+    <h1>Pesach Prep 2026</h1>
+    <div class="subtitle">Family Preparation Tracker</div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('inventory')">Inventory</button>
+    <button class="tab-btn" onclick="switchTab('jobs')">Jobs</button>
+  </div>
+
+  <!-- Inventory Tab -->
+  <div class="tab-content active" id="tab-inventory">
+    <div class="stats-bar" id="inventory-stats"></div>
+    <div id="inventory-list"><div class="loading">Loading...</div></div>
+  </div>
+
+  <!-- Jobs Tab -->
+  <div class="tab-content" id="tab-jobs">
+    <div class="stats-bar" id="jobs-stats"></div>
+    <div id="jobs-list"><div class="loading">Loading...</div></div>
+  </div>
+
+  <!-- Add Item Bar (Inventory) -->
+  <div class="add-bar" id="add-item-bar">
+    <div class="add-row">
+      <input class="add-input" id="new-item-name" type="text" placeholder="Add new item...">
+      <button class="add-btn" onclick="addItem()">+Add</button>
+    </div>
+  </div>
+
+  <!-- Add Job Bar (Jobs) -->
+  <div class="add-bar" id="add-job-bar" style="display:none;">
+    <div class="add-row">
+      <input class="add-input" id="new-job-title" type="text" placeholder="Add new job..." style="flex:1;">
+      <input class="add-date" id="new-job-date" type="date" value="2026-03-29">
+      <button class="add-btn" onclick="addJob()">+Add</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'api.php';
+let password = '';
+let appData = { inventory: [], jobs: [] };
+let currentTab = 'inventory';
+let refreshTimer = null;
+let debounceTimers = {};
+
+// Auth
+function tryLogin() {
+  const input = document.getElementById('password-input');
+  password = input.value;
+  fetch(`${API}?action=load&password=${encodeURIComponent(password)}`)
+    .then(r => {
+      if (!r.ok) throw new Error('auth');
+      return r.json();
+    })
+    .then(data => {
+      sessionStorage.setItem('pp_pass', password);
+      appData = data;
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      render();
+      startPolling();
+    })
+    .catch(() => {
+      document.getElementById('auth-error').style.display = 'block';
+      input.value = '';
+      input.focus();
+    });
+}
+
+// Check saved session
+(function() {
+  const saved = sessionStorage.getItem('pp_pass');
+  if (saved) {
+    password = saved;
+    fetch(`${API}?action=load&password=${encodeURIComponent(password)}`)
+      .then(r => {
+        if (!r.ok) throw new Error('auth');
+        return r.json();
+      })
+      .then(data => {
+        appData = data;
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        render();
+        startPolling();
+      })
+      .catch(() => {
+        sessionStorage.removeItem('pp_pass');
+      });
+  }
+  document.getElementById('password-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') tryLogin();
+  });
+})();
+
+// Polling for sync
+function startPolling() {
+  if (refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(loadData, 10000);
+}
+
+function loadData() {
+  fetch(`${API}?action=load&password=${encodeURIComponent(password)}`)
+    .then(r => r.json())
+    .then(data => {
+      appData = data;
+      render();
+    })
+    .catch(() => {});
+}
+
+// API helpers
+function apiPost(action, body) {
+  return fetch(`${API}?action=${action}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password, ...body })
+  }).then(r => r.json());
+}
+
+// Tab switching
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', (i === 0 && tab === 'inventory') || (i === 1 && tab === 'jobs'));
+  });
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById('add-item-bar').style.display = tab === 'inventory' ? 'block' : 'none';
+  document.getElementById('add-job-bar').style.display = tab === 'jobs' ? 'block' : 'none';
+}
+
+// Render
+function render() {
+  renderInventory();
+  renderJobs();
+}
+
+function renderInventory() {
+  const items = appData.inventory || [];
+  const needItems = items.filter(i => i.status === 'need');
+  const haveItems = items.filter(i => i.status === 'have');
+
+  document.getElementById('inventory-stats').innerHTML =
+    `<span class="stat-chip need">${needItems.length} needed</span>` +
+    `<span class="stat-chip have">${haveItems.length} have</span>`;
+
+  const sorted = [...needItems, ...haveItems];
+  let html = '';
+  for (const item of sorted) {
+    const isHave = item.status === 'have';
+    html += `<div class="item-card ${isHave ? 'have' : ''}">
+      <span class="item-name">${esc(item.name)}</span>
+      ${!isHave ? `<input class="qty-input" type="number" min="0" placeholder="qty" value="${item.qtyMissing || ''}"
+        onchange="updateItemQty('${item.id}', this.value)"
+        title="How many needed">` : ''}
+      <button class="status-btn ${item.status}" onclick="toggleItem('${item.id}')">
+        ${isHave ? '&#10003; Have' : 'Need'}
+      </button>
+      <button class="delete-btn" onclick="deleteItem('${item.id}')">&times;</button>
+    </div>`;
+  }
+  document.getElementById('inventory-list').innerHTML = html || '<div class="loading">No items yet</div>';
+}
+
+function renderJobs() {
+  const jobs = appData.jobs || [];
+  const doneJobs = jobs.filter(j => j.done);
+  const pendingJobs = jobs.filter(j => !j.done);
+
+  document.getElementById('jobs-stats').innerHTML =
+    `<span class="stat-chip pending">${pendingJobs.length} to do</span>` +
+    `<span class="stat-chip done">${doneJobs.length} done</span>`;
+
+  // Group by deadline
+  const groups = {};
+  for (const job of jobs) {
+    const key = job.deadline || 'No Date';
+    if (!groups[key]) groups[key] = { label: job.deadlineLabel || key, jobs: [] };
+    groups[key].jobs.push(job);
+  }
+
+  const sortedKeys = Object.keys(groups).sort();
+  let html = '';
+  for (const key of sortedKeys) {
+    const g = groups[key];
+    // Pending first, then done
+    const sortedJobs = [...g.jobs.filter(j => !j.done), ...g.jobs.filter(j => j.done)];
+    html += `<div class="date-group">
+      <div class="date-header">${esc(g.label)}</div>`;
+    for (const job of sortedJobs) {
+      html += `<div class="job-card ${job.done ? 'done' : ''}">
+        <div class="job-top">
+          <div class="job-checkbox ${job.done ? 'checked' : ''}" onclick="toggleJob('${job.id}')">
+            ${job.done ? '&#10003;' : ''}
+          </div>
+          <div class="job-title">${esc(job.title)}</div>
+          <button class="job-delete-btn" onclick="deleteJob('${job.id}')">&times;</button>
+        </div>
+        <div class="job-bottom">
+          <input class="assignee-input" type="text" placeholder="Tap to take this job..."
+            value="${esc(job.assignee || '')}"
+            onchange="assignJob('${job.id}', this.value)"
+            oninput="debounceAssign('${job.id}', this.value)">
+        </div>
+      </div>`;
+    }
+    html += '</div>';
+  }
+  document.getElementById('jobs-list').innerHTML = html || '<div class="loading">No jobs yet</div>';
+}
+
+// Inventory actions
+function toggleItem(id) {
+  const item = appData.inventory.find(i => i.id === id);
+  if (!item) return;
+  item.status = item.status === 'need' ? 'have' : 'need';
+  if (item.status === 'have') item.qtyMissing = 0;
+  render();
+  apiPost('update_item', { id, status: item.status, qtyMissing: item.qtyMissing });
+}
+
+function updateItemQty(id, val) {
+  const item = appData.inventory.find(i => i.id === id);
+  if (!item) return;
+  item.qtyMissing = parseInt(val) || 0;
+  apiPost('update_item', { id, qtyMissing: item.qtyMissing });
+}
+
+function addItem() {
+  const input = document.getElementById('new-item-name');
+  const name = input.value.trim();
+  if (!name) return;
+  input.value = '';
+  apiPost('add_item', { name }).then(() => loadData());
+}
+
+function deleteItem(id) {
+  if (!confirm('Delete this item?')) return;
+  appData.inventory = appData.inventory.filter(i => i.id !== id);
+  render();
+  apiPost('delete_item', { id });
+}
+
+// Job actions
+function toggleJob(id) {
+  const job = appData.jobs.find(j => j.id === id);
+  if (!job) return;
+  job.done = !job.done;
+  render();
+  apiPost('update_job', { id, done: job.done });
+}
+
+function assignJob(id, name) {
+  const job = appData.jobs.find(j => j.id === id);
+  if (!job) return;
+  job.assignee = name;
+  apiPost('update_job', { id, assignee: name });
+}
+
+function debounceAssign(id, val) {
+  if (debounceTimers[id]) clearTimeout(debounceTimers[id]);
+  debounceTimers[id] = setTimeout(() => assignJob(id, val), 500);
+}
+
+function addJob() {
+  const titleInput = document.getElementById('new-job-title');
+  const dateInput = document.getElementById('new-job-date');
+  const title = titleInput.value.trim();
+  const deadline = dateInput.value;
+  if (!title) return;
+  titleInput.value = '';
+  const d = new Date(deadline + 'T12:00:00');
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const deadlineLabel = `${days[d.getDay()]} ${months[d.getMonth()]} ${d.getDate()}`;
+  apiPost('add_job', { title, deadline, deadlineLabel }).then(() => loadData());
+}
+
+function deleteJob(id) {
+  if (!confirm('Delete this job?')) return;
+  appData.jobs = appData.jobs.filter(j => j.id !== id);
+  render();
+  apiPost('delete_job', { id });
+}
+
+// Utils
+function esc(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// Enter key handlers for add forms
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (document.activeElement.id === 'new-item-name') addItem();
+    if (document.activeElement.id === 'new-job-title') addJob();
+  }
+});
+</script>
+</body>
+</html>
