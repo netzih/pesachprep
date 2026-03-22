@@ -41,19 +41,23 @@ function getDefaultData() {
             ['id' => '3', 'title' => 'Kashering and lining upstairs', 'deadline' => '2026-03-29', 'deadlineLabel' => 'Sunday Mar 29', 'assignee' => '', 'done' => false, 'order' => 2],
             ['id' => '4', 'title' => 'Haircuts', 'deadline' => '2026-03-29', 'deadlineLabel' => 'Sunday Mar 29', 'assignee' => '', 'done' => false, 'order' => 3],
             ['id' => '5', 'title' => 'Peel Carrots and Beets, put into the fridge', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 4],
-            ['id' => '6', 'title' => 'Crack Nuts, Peel Apples, Peel Pears', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 5],
-            ['id' => '7', 'title' => 'Checking Lettuce', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 6],
-            ['id' => '8', 'title' => 'Orange Juice', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 7],
-            ['id' => '9', 'title' => 'Lemon Juice', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 8],
-            ['id' => '10', 'title' => 'Peel Potatoes, Onions and grate and put into trays for Kugel, Par Bake 20 Kugels (80LBS potatoes, 20 Onions, 80 eggs, salt)', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 9],
-            ['id' => '11', 'title' => 'Checking more Lettuce', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 10],
-            ['id' => '12', 'title' => 'Soup', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 11],
-            ['id' => '13', 'title' => 'Cut Paper Towel', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 12],
-            ['id' => '14', 'title' => 'Bedikas Chametz', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 13],
-            ['id' => '15', 'title' => 'Maror, Zeroa', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 14],
-            ['id' => '16', 'title' => 'Charoset', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 15],
-            ['id' => '17', 'title' => 'Salt Water', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 16],
+            ['id' => '6', 'title' => 'Crack Nuts', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 5],
+            ['id' => '7', 'title' => 'Peel Apples', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 6],
+            ['id' => '8', 'title' => 'Peel Pears', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 7],
+            ['id' => '9', 'title' => 'Checking Lettuce', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 8],
+            ['id' => '10', 'title' => 'Orange Juice', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 9],
+            ['id' => '11', 'title' => 'Lemon Juice', 'deadline' => '2026-03-30', 'deadlineLabel' => 'Monday Mar 30', 'assignee' => '', 'done' => false, 'order' => 10],
+            ['id' => '12', 'title' => 'Peel Potatoes, Onions and grate and put into trays for Kugel, Par Bake 20 Kugels (80LBS potatoes, 20 Onions, 80 eggs, salt)', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 11],
+            ['id' => '13', 'title' => 'Checking more Lettuce', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 12],
+            ['id' => '14', 'title' => 'Soup', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 13],
+            ['id' => '15', 'title' => 'Cut Paper Towel', 'deadline' => '2026-03-31', 'deadlineLabel' => 'Tuesday Mar 31', 'assignee' => '', 'done' => false, 'order' => 14],
+            ['id' => '16', 'title' => 'Bedikas Chametz', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 15],
+            ['id' => '17', 'title' => 'Prepare Maror', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 16],
+            ['id' => '18', 'title' => 'Prepare Zeroa', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 17],
+            ['id' => '19', 'title' => 'Charoset', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 18],
+            ['id' => '20', 'title' => 'Salt Water', 'deadline' => '2026-04-01', 'deadlineLabel' => 'Wednesday Apr 1 (Erev Pesach)', 'assignee' => '', 'done' => false, 'order' => 19],
         ],
+        'people' => [],
     ];
 }
 
@@ -68,7 +72,20 @@ function loadData() {
     $content = file_get_contents(DATA_FILE);
     flock($fp, LOCK_UN);
     fclose($fp);
-    return json_decode($content, true) ?: getDefaultData();
+    $data = json_decode($content, true) ?: getDefaultData();
+
+    // Migration: ensure people array exists
+    if (!isset($data['people'])) {
+        $data['people'] = [];
+        foreach ($data['jobs'] as $job) {
+            if (!empty($job['assignee']) && !in_array($job['assignee'], $data['people'])) {
+                $data['people'][] = $job['assignee'];
+            }
+        }
+        saveData($data);
+    }
+
+    return $data;
 }
 
 function saveData($data) {
@@ -170,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'title' => $input['title'] ?? 'New Job',
                 'deadline' => $input['deadline'] ?? '',
                 'deadlineLabel' => $input['deadlineLabel'] ?? '',
-                'assignee' => '',
+                'assignee' => $input['assignee'] ?? '',
                 'done' => false,
                 'order' => count($data['jobs']),
             ];
@@ -193,6 +210,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data['jobs'] = array_values(array_filter($data['jobs'], fn($job) => $job['id'] !== $id));
             saveData($data);
             echo json_encode(['success' => true]);
+            break;
+
+        case 'add_person':
+            $data = loadData();
+            $name = trim($input['name'] ?? '');
+            if ($name === '') {
+                http_response_code(400);
+                echo json_encode(['error' => 'Name is required']);
+                break;
+            }
+            // Case-insensitive duplicate check
+            $exists = false;
+            foreach ($data['people'] as $p) {
+                if (strcasecmp($p, $name) === 0) {
+                    $exists = true;
+                    break;
+                }
+            }
+            if (!$exists) {
+                $data['people'][] = $name;
+                saveData($data);
+            }
+            echo json_encode(['success' => true, 'people' => $data['people']]);
             break;
 
         case 'reset':

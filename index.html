@@ -15,6 +15,8 @@
     --green-bg: #e8f5e9;
     --orange: #e65100;
     --orange-bg: #fff3e0;
+    --blue-light: #e3f2fd;
+    --blue: #1565c0;
     --gray: #757575;
     --gray-light: #f5f5f5;
     --gray-border: #e0e0e0;
@@ -22,9 +24,7 @@
     --shadow: 0 2px 8px rgba(0,0,0,0.12);
     --radius: 12px;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: var(--gray-light);
@@ -33,462 +33,379 @@
     overflow-x: hidden;
   }
 
-  /* Password Screen */
-  #auth-screen {
+  /* ===== Full-screen overlay cards (auth + name) ===== */
+  .overlay-screen {
     position: fixed; inset: 0;
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
     display: flex; align-items: center; justify-content: center;
     z-index: 1000;
   }
-
-  .auth-card {
+  .overlay-screen.hidden { display: none; }
+  .card {
     background: var(--white);
     border-radius: 20px;
-    padding: 40px 30px;
-    width: 90%; max-width: 360px;
+    padding: 36px 28px;
+    width: 90%; max-width: 380px;
     text-align: center;
     box-shadow: 0 8px 32px rgba(0,0,0,0.2);
   }
-
-  .auth-card h1 {
-    font-size: 28px;
-    color: var(--primary);
-    margin-bottom: 8px;
-  }
-
-  .auth-card p {
-    color: var(--gray);
-    margin-bottom: 24px;
-    font-size: 15px;
-  }
-
-  .auth-card input {
-    width: 100%;
-    padding: 14px 16px;
-    border: 2px solid var(--gray-border);
-    border-radius: 10px;
-    font-size: 18px;
-    text-align: center;
-    outline: none;
+  .card h1 { font-size: 26px; color: var(--primary); margin-bottom: 6px; }
+  .card p { color: var(--gray); margin-bottom: 20px; font-size: 15px; }
+  .card input[type="password"],
+  .card input[type="text"] {
+    width: 100%; padding: 14px 16px;
+    border: 2px solid var(--gray-border); border-radius: 10px;
+    font-size: 18px; text-align: center; outline: none;
     transition: border-color 0.2s;
   }
+  .card input:focus { border-color: var(--primary); }
+  .card .error { color: var(--accent); font-size: 14px; margin-top: 8px; display: none; }
+  .card button.primary-btn {
+    width: 100%; padding: 14px;
+    background: var(--primary); color: var(--white);
+    border: none; border-radius: 10px;
+    font-size: 18px; font-weight: 600;
+    margin-top: 14px; cursor: pointer;
+  }
+  .card button.primary-btn:active { background: var(--primary-light); }
 
-  .auth-card input:focus {
-    border-color: var(--primary);
+  /* Name selection */
+  .people-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-bottom: 18px;
+  }
+  .person-btn {
+    padding: 12px 22px; border-radius: 30px;
+    border: 2px solid var(--primary); background: var(--white);
+    color: var(--primary); font-size: 16px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .person-btn:active, .person-btn.selected {
+    background: var(--primary); color: var(--white);
+  }
+  .add-person-row {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .add-person-row input {
+    flex: 1; text-align: left !important; font-size: 16px !important;
+  }
+  .add-person-row button {
+    padding: 12px 18px; background: var(--primary-light); color: var(--white);
+    border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
   }
 
-  .auth-card .error {
-    color: var(--accent);
-    font-size: 14px;
-    margin-top: 8px;
-    display: none;
-  }
-
-  .auth-card button {
-    width: 100%;
-    padding: 14px;
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    border-radius: 10px;
-    font-size: 18px;
-    font-weight: 600;
-    margin-top: 16px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .auth-card button:active {
-    background: var(--primary-light);
-  }
-
-  /* App Layout */
+  /* ===== App Layout ===== */
   #app { display: none; }
-
   .header {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-    color: var(--white);
-    padding: 16px 20px 12px;
-    position: sticky; top: 0;
-    z-index: 100;
+    color: var(--white); padding: 14px 20px 10px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
   }
-
-  .header h1 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+  .header-left h1 { font-size: 20px; font-weight: 700; }
+  .header-left .subtitle { font-size: 13px; opacity: 0.85; margin-top: 1px; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .switch-user-btn {
+    background: rgba(255,255,255,0.2); border: none; color: var(--white);
+    padding: 6px 12px; border-radius: 16px; font-size: 13px;
+    cursor: pointer; font-weight: 500;
   }
-
-  .header .subtitle {
-    font-size: 13px;
-    opacity: 0.8;
-    margin-top: 2px;
-  }
+  .switch-user-btn:active { background: rgba(255,255,255,0.35); }
 
   .tab-bar {
-    display: flex;
-    background: var(--white);
-    position: sticky; top: 62px;
-    z-index: 99;
+    display: flex; background: var(--white);
+    position: sticky; top: 58px; z-index: 99;
     box-shadow: 0 2px 4px rgba(0,0,0,0.08);
   }
-
   .tab-btn {
-    flex: 1;
-    padding: 14px;
-    border: none;
-    background: none;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--gray);
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
+    flex: 1; padding: 13px; border: none; background: none;
+    font-size: 15px; font-weight: 600; color: var(--gray);
+    cursor: pointer; border-bottom: 3px solid transparent;
     transition: all 0.2s;
   }
-
-  .tab-btn.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
-  }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
 
   .tab-content {
-    display: none;
-    padding: 12px 12px 100px;
-    max-width: 600px;
-    margin: 0 auto;
+    display: none; padding: 12px 12px 100px;
+    max-width: 600px; margin: 0 auto;
   }
-
   .tab-content.active { display: block; }
 
-  /* Stats bar */
-  .stats-bar {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-  }
-
+  /* Stats */
+  .stats-bar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .stat-chip {
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
+    padding: 5px 12px; border-radius: 20px;
+    font-size: 13px; font-weight: 600;
   }
-
   .stat-chip.need { background: var(--orange-bg); color: var(--orange); }
   .stat-chip.have { background: var(--green-bg); color: var(--green); }
   .stat-chip.done { background: var(--green-bg); color: var(--green); }
   .stat-chip.pending { background: var(--orange-bg); color: var(--orange); }
 
-  /* Inventory Items */
+  /* Filter bar */
+  .filter-bar {
+    display: flex; gap: 0; margin-bottom: 12px;
+    background: var(--gray-border); border-radius: 10px; padding: 3px;
+  }
+  .filter-btn {
+    flex: 1; padding: 9px 8px; border: none; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    background: transparent; color: var(--gray); transition: all 0.2s;
+  }
+  .filter-btn.active { background: var(--white); color: var(--primary); box-shadow: var(--shadow); }
+
+  /* ===== Inventory Items ===== */
   .item-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 8px;
+    background: var(--white); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 8px;
     box-shadow: var(--shadow);
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: flex; align-items: center; gap: 10px;
     transition: opacity 0.3s;
   }
-
-  .item-card.have {
-    opacity: 0.65;
-  }
-
-  .item-name {
-    flex: 1;
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  .item-card.have .item-name {
-    text-decoration: line-through;
-    color: var(--gray);
-  }
-
+  .item-card.have { opacity: 0.6; }
+  .item-name { flex: 1; font-size: 15px; font-weight: 500; }
+  .item-card.have .item-name { text-decoration: line-through; color: var(--gray); }
   .status-btn {
-    padding: 8px 16px;
-    border-radius: 20px;
-    border: none;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    min-width: 70px;
-    transition: all 0.2s;
+    padding: 7px 14px; border-radius: 20px; border: none;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; min-width: 65px; transition: all 0.2s;
   }
-
-  .status-btn.need {
-    background: var(--orange-bg);
-    color: var(--orange);
-  }
-
-  .status-btn.have {
-    background: var(--green-bg);
-    color: var(--green);
-  }
-
+  .status-btn.need { background: var(--orange-bg); color: var(--orange); }
+  .status-btn.have { background: var(--green-bg); color: var(--green); }
   .qty-input {
-    width: 55px;
-    padding: 6px 8px;
-    border: 2px solid var(--orange);
-    border-radius: 8px;
-    font-size: 14px;
-    text-align: center;
-    outline: none;
-    background: var(--orange-bg);
-    color: var(--orange);
-    font-weight: 600;
+    width: 50px; padding: 5px 6px;
+    border: 2px solid var(--orange); border-radius: 8px;
+    font-size: 14px; text-align: center; outline: none;
+    background: var(--orange-bg); color: var(--orange); font-weight: 600;
   }
-
-  .delete-btn {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    border: none;
-    background: none;
-    color: #bbb;
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .del-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: none; background: none; color: #ccc;
+    font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
   }
+  .del-btn:active { color: var(--accent); }
 
-  .delete-btn:active { color: var(--accent); }
-
-  /* Jobs */
-  .date-group {
-    margin-bottom: 16px;
-  }
-
+  /* ===== Job Cards ===== */
+  .date-group { margin-bottom: 14px; }
   .date-header {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--primary);
-    padding: 10px 4px 6px;
-    border-bottom: 2px solid var(--primary);
-    margin-bottom: 8px;
-    position: sticky;
-    top: 109px;
-    background: var(--gray-light);
-    z-index: 10;
+    font-size: 14px; font-weight: 700; color: var(--primary);
+    padding: 8px 10px 6px; margin-bottom: 6px;
+    background: var(--blue-light); border-radius: 8px;
+    position: sticky; top: 104px; z-index: 10;
   }
-
   .job-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 8px;
-    box-shadow: var(--shadow);
-    transition: opacity 0.3s;
+    background: var(--white); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 8px;
+    box-shadow: var(--shadow); transition: opacity 0.3s;
+    border-left: 4px solid var(--orange);
   }
-
-  .job-card.done { opacity: 0.55; }
-
+  .job-card.done { opacity: 0.5; border-left-color: var(--green); }
   .job-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    display: flex; align-items: flex-start; gap: 10px;
   }
-
   .job-checkbox {
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    border: 2px solid var(--gray-border);
-    background: var(--white);
-    cursor: pointer;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    margin-top: 2px;
-    transition: all 0.2s;
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--gray-border); background: var(--white);
+    cursor: pointer; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; margin-top: 1px; transition: all 0.2s;
   }
-
   .job-checkbox.checked {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--white);
+    background: var(--green); border-color: var(--green); color: var(--white);
   }
-
-  .job-title {
-    flex: 1;
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.4;
+  .job-title { flex: 1; font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .job-card.done .job-title { text-decoration: line-through; color: var(--gray); }
+  .job-actions {
+    display: flex; gap: 2px; flex-shrink: 0;
   }
-
-  .job-card.done .job-title {
-    text-decoration: line-through;
-    color: var(--gray);
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: none; background: none; color: #bbb;
+    font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
   }
+  .icon-btn:active { color: var(--primary); }
+  .icon-btn.danger:active { color: var(--accent); }
 
   .job-bottom {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    padding-left: 38px;
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 8px; padding-left: 38px; flex-wrap: wrap;
   }
 
-  .assignee-input {
-    flex: 1;
-    padding: 8px 12px;
-    border: 2px solid var(--gray-border);
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s;
+  /* Assignee chip */
+  .assignee-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 16px;
+    font-size: 13px; font-weight: 600;
+    background: var(--blue-light); color: var(--blue);
   }
-
-  .assignee-input:focus {
-    border-color: var(--primary-light);
+  .assignee-chip.mine { background: var(--green-bg); color: var(--green); }
+  .assignee-chip .remove-assignee {
+    background: none; border: none; color: inherit;
+    font-size: 14px; cursor: pointer; padding: 0 0 0 2px;
+    opacity: 0.6; line-height: 1;
   }
+  .assignee-chip .remove-assignee:active { opacity: 1; }
 
-  .assignee-input::placeholder {
-    color: #bbb;
-  }
-
-  .job-delete-btn {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    border: none;
-    background: none;
-    color: #bbb;
-    font-size: 18px;
+  /* Assign button */
+  .assign-btn {
+    padding: 5px 12px; border-radius: 16px;
+    border: 2px solid var(--primary-light); background: var(--white);
+    color: var(--primary-light); font-size: 13px; font-weight: 600;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+  }
+  .assign-btn:active { background: var(--primary-light); color: var(--white); }
+
+  /* Assign dropdown */
+  .assign-dropdown-wrap { position: relative; display: inline-block; }
+  .assign-dropdown {
+    position: absolute; bottom: 100%; left: 0;
+    background: var(--white); border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    min-width: 160px; z-index: 200;
+    padding: 6px 0; margin-bottom: 6px;
+    display: none;
+  }
+  .assign-dropdown.open { display: block; }
+  .assign-dropdown-item {
+    display: block; width: 100%; padding: 10px 16px;
+    border: none; background: none; text-align: left;
+    font-size: 15px; cursor: pointer; color: #333;
+  }
+  .assign-dropdown-item:active { background: var(--gray-light); }
+  .assign-dropdown-item.me { font-weight: 700; color: var(--primary); border-bottom: 1px solid var(--gray-border); }
+
+  /* Edit mode */
+  .edit-form { margin-top: 8px; padding-left: 38px; }
+  .edit-row {
+    display: flex; gap: 8px; margin-bottom: 8px; align-items: center;
+  }
+  .edit-input {
+    flex: 1; padding: 8px 10px; border: 2px solid var(--gray-border);
+    border-radius: 8px; font-size: 14px; outline: none;
+  }
+  .edit-input:focus { border-color: var(--primary-light); }
+  .edit-date {
+    padding: 8px 8px; border: 2px solid var(--gray-border);
+    border-radius: 8px; font-size: 14px; outline: none; width: 140px;
+  }
+  .edit-actions { display: flex; gap: 8px; }
+  .save-btn {
+    padding: 7px 16px; background: var(--green); color: var(--white);
+    border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .cancel-btn {
+    padding: 7px 16px; background: var(--gray-light); color: var(--gray);
+    border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
   }
 
-  .job-delete-btn:active { color: var(--accent); }
-
-  /* Add form */
+  /* ===== Add Bars (fixed bottom) ===== */
   .add-bar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
+    position: fixed; bottom: 0; left: 0; right: 0;
     background: var(--white);
-    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
-    z-index: 100;
-    max-width: 600px;
-    margin: 0 auto;
+    z-index: 100; max-width: 600px; margin: 0 auto;
   }
-
-  .add-row {
-    display: flex;
-    gap: 8px;
-  }
-
+  .add-row { display: flex; gap: 8px; }
   .add-input {
-    flex: 1;
-    padding: 12px 14px;
-    border: 2px solid var(--gray-border);
-    border-radius: 10px;
-    font-size: 16px;
-    outline: none;
+    flex: 1; padding: 11px 14px;
+    border: 2px solid var(--gray-border); border-radius: 10px;
+    font-size: 16px; outline: none;
   }
-
-  .add-input:focus {
-    border-color: var(--primary);
-  }
-
+  .add-input:focus { border-color: var(--primary); }
   .add-date {
-    padding: 12px 10px;
-    border: 2px solid var(--gray-border);
-    border-radius: 10px;
-    font-size: 14px;
-    outline: none;
-    width: 130px;
+    padding: 11px 8px; border: 2px solid var(--gray-border);
+    border-radius: 10px; font-size: 14px; outline: none; width: 125px;
   }
-
   .add-btn {
-    padding: 12px 20px;
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
+    padding: 11px 18px; background: var(--primary); color: var(--white);
+    border: none; border-radius: 10px; font-size: 16px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
   }
+  .add-btn:active { background: var(--primary-light); }
+  .loading { text-align: center; padding: 40px; color: var(--gray); font-size: 16px; }
 
-  .add-btn:active {
-    background: var(--primary-light);
-  }
-
-  /* Loading */
-  .loading {
-    text-align: center;
-    padding: 40px;
-    color: var(--gray);
-    font-size: 16px;
-  }
-
-  /* Responsive tweaks for larger screens */
   @media (min-width: 640px) {
     .tab-content { padding: 20px 20px 100px; }
-    .item-card, .job-card { padding: 16px 20px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Password Screen -->
-<div id="auth-screen">
-  <div class="auth-card">
+<!-- Screen 1: Password -->
+<div class="overlay-screen" id="auth-screen">
+  <div class="card">
     <h1>Pesach Prep</h1>
     <p>2026 Family Preparation Tracker</p>
     <input type="password" id="password-input" placeholder="Enter password" autocomplete="off">
     <div class="error" id="auth-error">Wrong password, try again</div>
-    <button onclick="tryLogin()">Enter</button>
+    <button class="primary-btn" onclick="tryLogin()">Enter</button>
+  </div>
+</div>
+
+<!-- Screen 2: Name Selection -->
+<div class="overlay-screen hidden" id="name-screen">
+  <div class="card">
+    <h1>Who are you?</h1>
+    <p>Select your name or add yourself</p>
+    <div class="people-grid" id="people-grid"></div>
+    <div class="add-person-row">
+      <input type="text" id="new-person-input" placeholder="Your name...">
+      <button onclick="addPerson()">Add</button>
+    </div>
   </div>
 </div>
 
 <!-- Main App -->
 <div id="app">
   <div class="header">
-    <h1>Pesach Prep 2026</h1>
-    <div class="subtitle">Family Preparation Tracker</div>
+    <div class="header-left">
+      <h1>Pesach Prep 2026</h1>
+      <div class="subtitle" id="header-greeting">Family Preparation Tracker</div>
+    </div>
+    <div class="header-right">
+      <button class="switch-user-btn" id="switch-user-btn" onclick="showNameScreen()">Switch</button>
+    </div>
   </div>
 
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('inventory')">Inventory</button>
-    <button class="tab-btn" onclick="switchTab('jobs')">Jobs</button>
+    <button class="tab-btn" onclick="switchTab('inventory')">Inventory</button>
+    <button class="tab-btn active" onclick="switchTab('jobs')">Jobs</button>
   </div>
 
   <!-- Inventory Tab -->
-  <div class="tab-content active" id="tab-inventory">
+  <div class="tab-content" id="tab-inventory">
     <div class="stats-bar" id="inventory-stats"></div>
     <div id="inventory-list"><div class="loading">Loading...</div></div>
   </div>
 
   <!-- Jobs Tab -->
-  <div class="tab-content" id="tab-jobs">
+  <div class="tab-content active" id="tab-jobs">
     <div class="stats-bar" id="jobs-stats"></div>
+    <div class="filter-bar" id="jobs-filter">
+      <button class="filter-btn active" onclick="setFilter('all')">All Jobs</button>
+      <button class="filter-btn" onclick="setFilter('mine')">My Jobs</button>
+    </div>
     <div id="jobs-list"><div class="loading">Loading...</div></div>
   </div>
 
-  <!-- Add Item Bar (Inventory) -->
-  <div class="add-bar" id="add-item-bar">
+  <!-- Add Item Bar -->
+  <div class="add-bar" id="add-item-bar" style="display:none;">
     <div class="add-row">
       <input class="add-input" id="new-item-name" type="text" placeholder="Add new item...">
-      <button class="add-btn" onclick="addItem()">+Add</button>
+      <button class="add-btn" onclick="addItem()">+ Add</button>
     </div>
   </div>
 
-  <!-- Add Job Bar (Jobs) -->
-  <div class="add-bar" id="add-job-bar" style="display:none;">
+  <!-- Add Job Bar -->
+  <div class="add-bar" id="add-job-bar">
     <div class="add-row">
-      <input class="add-input" id="new-job-title" type="text" placeholder="Add new job..." style="flex:1;">
+      <input class="add-input" id="new-job-title" type="text" placeholder="Add new job...">
       <input class="add-date" id="new-job-date" type="date" value="2026-03-29">
-      <button class="add-btn" onclick="addJob()">+Add</button>
+      <button class="add-btn" onclick="addJob()">+ Add</button>
     </div>
   </div>
 </div>
@@ -496,27 +413,25 @@
 <script>
 const API = 'api.php';
 let password = '';
-let appData = { inventory: [], jobs: [] };
-let currentTab = 'inventory';
+let currentUser = '';
+let appData = { inventory: [], jobs: [], people: [] };
+let currentTab = 'jobs';
+let jobFilter = 'all';
+let editingJobId = null;
+let openDropdownId = null;
 let refreshTimer = null;
-let debounceTimers = {};
 
-// Auth
+// ===== Auth =====
 function tryLogin() {
   const input = document.getElementById('password-input');
   password = input.value;
-  fetch(`${API}?action=load&password=${encodeURIComponent(password)}`)
-    .then(r => {
-      if (!r.ok) throw new Error('auth');
-      return r.json();
-    })
+  fetch(API + '?action=load&password=' + encodeURIComponent(password))
+    .then(r => { if (!r.ok) throw new Error('auth'); return r.json(); })
     .then(data => {
       sessionStorage.setItem('pp_pass', password);
       appData = data;
-      document.getElementById('auth-screen').style.display = 'none';
-      document.getElementById('app').style.display = 'block';
-      render();
-      startPolling();
+      document.getElementById('auth-screen').classList.add('hidden');
+      enterApp();
     })
     .catch(() => {
       document.getElementById('auth-error').style.display = 'block';
@@ -525,150 +440,170 @@ function tryLogin() {
     });
 }
 
-// Check saved session
+function enterApp() {
+  const saved = localStorage.getItem('pp_username');
+  if (saved && appData.people && appData.people.includes(saved)) {
+    currentUser = saved;
+    showApp();
+  } else {
+    showNameScreen();
+  }
+}
+
+function showNameScreen() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('name-screen').classList.remove('hidden');
+  renderPeopleGrid();
+}
+
+function renderPeopleGrid() {
+  const grid = document.getElementById('people-grid');
+  const people = appData.people || [];
+  if (people.length === 0) {
+    grid.innerHTML = '<p style="color:#999;font-size:14px;">No one here yet. Add your name below!</p>';
+  } else {
+    grid.innerHTML = people.map(name =>
+      '<button class="person-btn" onclick="selectPerson(\'' + esc(name).replace(/'/g, "\\'") + '\')">' + esc(name) + '</button>'
+    ).join('');
+  }
+}
+
+function selectPerson(name) {
+  currentUser = name;
+  localStorage.setItem('pp_username', name);
+  document.getElementById('name-screen').classList.add('hidden');
+  showApp();
+}
+
+function addPerson() {
+  const input = document.getElementById('new-person-input');
+  const name = input.value.trim();
+  if (!name) return;
+  input.value = '';
+  apiPost('add_person', { name }).then(res => {
+    if (res.people) appData.people = res.people;
+    selectPerson(name);
+  });
+}
+
+function showApp() {
+  document.getElementById('name-screen').classList.add('hidden');
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('header-greeting').textContent = 'Hi, ' + currentUser + '!';
+  document.getElementById('switch-user-btn').textContent = currentUser;
+  render();
+  startPolling();
+}
+
+// ===== Auto-login =====
 (function() {
   const saved = sessionStorage.getItem('pp_pass');
   if (saved) {
     password = saved;
-    fetch(`${API}?action=load&password=${encodeURIComponent(password)}`)
-      .then(r => {
-        if (!r.ok) throw new Error('auth');
-        return r.json();
-      })
+    fetch(API + '?action=load&password=' + encodeURIComponent(password))
+      .then(r => { if (!r.ok) throw new Error('auth'); return r.json(); })
       .then(data => {
         appData = data;
-        document.getElementById('auth-screen').style.display = 'none';
-        document.getElementById('app').style.display = 'block';
-        render();
-        startPolling();
+        document.getElementById('auth-screen').classList.add('hidden');
+        enterApp();
       })
-      .catch(() => {
-        sessionStorage.removeItem('pp_pass');
-      });
+      .catch(() => { sessionStorage.removeItem('pp_pass'); });
   }
   document.getElementById('password-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') tryLogin();
   });
+  document.getElementById('new-person-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addPerson();
+  });
+  // Close dropdowns on outside click
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.assign-dropdown-wrap')) closeAllDropdowns();
+  });
 })();
 
-// Polling for sync
+// ===== Polling =====
 function startPolling() {
   if (refreshTimer) clearInterval(refreshTimer);
   refreshTimer = setInterval(loadData, 10000);
 }
 
 function loadData() {
-  fetch(`${API}?action=load&password=${encodeURIComponent(password)}`)
+  fetch(API + '?action=load&password=' + encodeURIComponent(password))
     .then(r => r.json())
-    .then(data => {
-      appData = data;
-      render();
-    })
+    .then(data => { appData = data; render(); })
     .catch(() => {});
 }
 
-// API helpers
 function apiPost(action, body) {
-  return fetch(`${API}?action=${action}`, {
+  return fetch(API + '?action=' + action, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ password, ...body })
   }).then(r => r.json());
 }
 
-// Tab switching
+// ===== Tabs =====
 function switchTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.tab-btn').forEach((btn, i) => {
     btn.classList.toggle('active', (i === 0 && tab === 'inventory') || (i === 1 && tab === 'jobs'));
   });
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
   document.getElementById('add-item-bar').style.display = tab === 'inventory' ? 'block' : 'none';
   document.getElementById('add-job-bar').style.display = tab === 'jobs' ? 'block' : 'none';
 }
 
-// Render
-function render() {
-  renderInventory();
+// ===== Filter =====
+function setFilter(f) {
+  jobFilter = f;
+  document.querySelectorAll('.filter-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', (i === 0 && f === 'all') || (i === 1 && f === 'mine'));
+  });
   renderJobs();
 }
 
+// ===== Render =====
+function render() {
+  renderInventory();
+  renderJobs();
+  // Update filter counts
+  updateFilterCounts();
+}
+
+function updateFilterCounts() {
+  const jobs = appData.jobs || [];
+  const myJobs = jobs.filter(j => j.assignee === currentUser);
+  const btns = document.querySelectorAll('.filter-btn');
+  btns[0].textContent = 'All Jobs (' + jobs.length + ')';
+  btns[1].textContent = 'My Jobs (' + myJobs.length + ')';
+}
+
+// ===== Inventory =====
 function renderInventory() {
   const items = appData.inventory || [];
   const needItems = items.filter(i => i.status === 'need');
   const haveItems = items.filter(i => i.status === 'have');
 
   document.getElementById('inventory-stats').innerHTML =
-    `<span class="stat-chip need">${needItems.length} needed</span>` +
-    `<span class="stat-chip have">${haveItems.length} have</span>`;
+    '<span class="stat-chip need">' + needItems.length + ' needed</span>' +
+    '<span class="stat-chip have">' + haveItems.length + ' have</span>';
 
   const sorted = [...needItems, ...haveItems];
   let html = '';
   for (const item of sorted) {
     const isHave = item.status === 'have';
-    html += `<div class="item-card ${isHave ? 'have' : ''}">
-      <span class="item-name">${esc(item.name)}</span>
-      ${!isHave ? `<input class="qty-input" type="number" min="0" placeholder="qty" value="${item.qtyMissing || ''}"
-        onchange="updateItemQty('${item.id}', this.value)"
-        title="How many needed">` : ''}
-      <button class="status-btn ${item.status}" onclick="toggleItem('${item.id}')">
-        ${isHave ? '&#10003; Have' : 'Need'}
-      </button>
-      <button class="delete-btn" onclick="deleteItem('${item.id}')">&times;</button>
-    </div>`;
+    html += '<div class="item-card ' + (isHave ? 'have' : '') + '">' +
+      '<span class="item-name">' + esc(item.name) + '</span>' +
+      (!isHave ? '<input class="qty-input" type="number" min="0" placeholder="#" value="' + (item.qtyMissing || '') + '" onchange="updateItemQty(\'' + item.id + '\', this.value)" title="How many needed">' : '') +
+      '<button class="status-btn ' + item.status + '" onclick="toggleItem(\'' + item.id + '\')">' +
+      (isHave ? '&#10003; Have' : 'Need') + '</button>' +
+      '<button class="del-btn" onclick="deleteItem(\'' + item.id + '\')">&times;</button>' +
+      '</div>';
   }
   document.getElementById('inventory-list').innerHTML = html || '<div class="loading">No items yet</div>';
 }
 
-function renderJobs() {
-  const jobs = appData.jobs || [];
-  const doneJobs = jobs.filter(j => j.done);
-  const pendingJobs = jobs.filter(j => !j.done);
-
-  document.getElementById('jobs-stats').innerHTML =
-    `<span class="stat-chip pending">${pendingJobs.length} to do</span>` +
-    `<span class="stat-chip done">${doneJobs.length} done</span>`;
-
-  // Group by deadline
-  const groups = {};
-  for (const job of jobs) {
-    const key = job.deadline || 'No Date';
-    if (!groups[key]) groups[key] = { label: job.deadlineLabel || key, jobs: [] };
-    groups[key].jobs.push(job);
-  }
-
-  const sortedKeys = Object.keys(groups).sort();
-  let html = '';
-  for (const key of sortedKeys) {
-    const g = groups[key];
-    // Pending first, then done
-    const sortedJobs = [...g.jobs.filter(j => !j.done), ...g.jobs.filter(j => j.done)];
-    html += `<div class="date-group">
-      <div class="date-header">${esc(g.label)}</div>`;
-    for (const job of sortedJobs) {
-      html += `<div class="job-card ${job.done ? 'done' : ''}">
-        <div class="job-top">
-          <div class="job-checkbox ${job.done ? 'checked' : ''}" onclick="toggleJob('${job.id}')">
-            ${job.done ? '&#10003;' : ''}
-          </div>
-          <div class="job-title">${esc(job.title)}</div>
-          <button class="job-delete-btn" onclick="deleteJob('${job.id}')">&times;</button>
-        </div>
-        <div class="job-bottom">
-          <input class="assignee-input" type="text" placeholder="Tap to take this job..."
-            value="${esc(job.assignee || '')}"
-            onchange="assignJob('${job.id}', this.value)"
-            oninput="debounceAssign('${job.id}', this.value)">
-        </div>
-      </div>`;
-    }
-    html += '</div>';
-  }
-  document.getElementById('jobs-list').innerHTML = html || '<div class="loading">No jobs yet</div>';
-}
-
-// Inventory actions
 function toggleItem(id) {
   const item = appData.inventory.find(i => i.id === id);
   if (!item) return;
@@ -700,7 +635,97 @@ function deleteItem(id) {
   apiPost('delete_item', { id });
 }
 
-// Job actions
+// ===== Jobs =====
+function renderJobs() {
+  const jobs = appData.jobs || [];
+  let displayJobs = jobs;
+  if (jobFilter === 'mine') {
+    displayJobs = jobs.filter(j => j.assignee === currentUser);
+  }
+
+  const doneJobs = displayJobs.filter(j => j.done);
+  const pendingJobs = displayJobs.filter(j => !j.done);
+
+  document.getElementById('jobs-stats').innerHTML =
+    '<span class="stat-chip pending">' + pendingJobs.length + ' to do</span>' +
+    '<span class="stat-chip done">' + doneJobs.length + ' done</span>';
+
+  updateFilterCounts();
+
+  // Group by deadline
+  const groups = {};
+  for (const job of displayJobs) {
+    const key = job.deadline || 'No Date';
+    if (!groups[key]) groups[key] = { label: job.deadlineLabel || key, jobs: [] };
+    groups[key].jobs.push(job);
+  }
+
+  const sortedKeys = Object.keys(groups).sort();
+  let html = '';
+  for (const key of sortedKeys) {
+    const g = groups[key];
+    const sortedJobs = [...g.jobs.filter(j => !j.done), ...g.jobs.filter(j => j.done)];
+    html += '<div class="date-group"><div class="date-header">' + esc(g.label) + '</div>';
+    for (const job of sortedJobs) {
+      html += renderJobCard(job);
+    }
+    html += '</div>';
+  }
+
+  document.getElementById('jobs-list').innerHTML = html || '<div class="loading">No jobs to show</div>';
+}
+
+function renderJobCard(job) {
+  const isEditing = editingJobId === job.id;
+  const isMine = job.assignee === currentUser;
+
+  let assigneeHtml = '';
+  if (job.assignee) {
+    assigneeHtml = '<span class="assignee-chip ' + (isMine ? 'mine' : '') + '">' +
+      esc(job.assignee) +
+      '<button class="remove-assignee" onclick="unassignJob(\'' + job.id + '\')">&times;</button>' +
+      '</span>';
+  } else {
+    assigneeHtml = '<div class="assign-dropdown-wrap">' +
+      '<button class="assign-btn" onclick="toggleDropdown(event, \'' + job.id + '\')">Assign</button>' +
+      '<div class="assign-dropdown" id="dropdown-' + job.id + '">' +
+      '<button class="assign-dropdown-item me" onclick="assignJobTo(\'' + job.id + '\', \'' + esc(currentUser).replace(/'/g, "\\'") + '\')">Me (' + esc(currentUser) + ')</button>' +
+      (appData.people || []).filter(p => p !== currentUser).map(p =>
+        '<button class="assign-dropdown-item" onclick="assignJobTo(\'' + job.id + '\', \'' + esc(p).replace(/'/g, "\\'") + '\')">' + esc(p) + '</button>'
+      ).join('') +
+      '</div></div>';
+  }
+
+  let cardContent = '';
+  if (isEditing) {
+    cardContent = '<div class="job-top">' +
+      '<div class="job-checkbox ' + (job.done ? 'checked' : '') + '" onclick="toggleJob(\'' + job.id + '\')">' +
+      (job.done ? '&#10003;' : '') + '</div>' +
+      '<div class="job-title">' + esc(job.title) + '</div>' +
+      '</div>' +
+      '<div class="edit-form">' +
+      '<div class="edit-row"><input class="edit-input" id="edit-title-' + job.id + '" type="text" value="' + esc(job.title).replace(/"/g, '&quot;') + '"></div>' +
+      '<div class="edit-row"><input class="edit-date" id="edit-date-' + job.id + '" type="date" value="' + (job.deadline || '') + '"></div>' +
+      '<div class="edit-actions">' +
+      '<button class="save-btn" onclick="saveJobEdit(\'' + job.id + '\')">Save</button>' +
+      '<button class="cancel-btn" onclick="cancelEdit()">Cancel</button>' +
+      '</div></div>';
+  } else {
+    cardContent = '<div class="job-top">' +
+      '<div class="job-checkbox ' + (job.done ? 'checked' : '') + '" onclick="toggleJob(\'' + job.id + '\')">' +
+      (job.done ? '&#10003;' : '') + '</div>' +
+      '<div class="job-title">' + esc(job.title) + '</div>' +
+      '<div class="job-actions">' +
+      '<button class="icon-btn" onclick="startEdit(\'' + job.id + '\')" title="Edit">&#9998;</button>' +
+      '<button class="icon-btn danger" onclick="deleteJob(\'' + job.id + '\')" title="Delete">&times;</button>' +
+      '</div></div>' +
+      '<div class="job-bottom">' + assigneeHtml + '</div>';
+  }
+
+  return '<div class="job-card ' + (job.done ? 'done' : '') + '">' + cardContent + '</div>';
+}
+
+// ===== Job Actions =====
 function toggleJob(id) {
   const job = appData.jobs.find(j => j.id === id);
   if (!job) return;
@@ -709,16 +734,71 @@ function toggleJob(id) {
   apiPost('update_job', { id, done: job.done });
 }
 
-function assignJob(id, name) {
+function toggleDropdown(e, jobId) {
+  e.stopPropagation();
+  const dd = document.getElementById('dropdown-' + jobId);
+  if (!dd) return;
+  const isOpen = dd.classList.contains('open');
+  closeAllDropdowns();
+  if (!isOpen) dd.classList.add('open');
+}
+
+function closeAllDropdowns() {
+  document.querySelectorAll('.assign-dropdown.open').forEach(d => d.classList.remove('open'));
+}
+
+function assignJobTo(id, name) {
+  closeAllDropdowns();
   const job = appData.jobs.find(j => j.id === id);
   if (!job) return;
   job.assignee = name;
+  render();
   apiPost('update_job', { id, assignee: name });
 }
 
-function debounceAssign(id, val) {
-  if (debounceTimers[id]) clearTimeout(debounceTimers[id]);
-  debounceTimers[id] = setTimeout(() => assignJob(id, val), 500);
+function unassignJob(id) {
+  const job = appData.jobs.find(j => j.id === id);
+  if (!job) return;
+  job.assignee = '';
+  render();
+  apiPost('update_job', { id, assignee: '' });
+}
+
+function startEdit(id) {
+  editingJobId = id;
+  renderJobs();
+  const el = document.getElementById('edit-title-' + id);
+  if (el) el.focus();
+}
+
+function cancelEdit() {
+  editingJobId = null;
+  renderJobs();
+}
+
+function saveJobEdit(id) {
+  const titleEl = document.getElementById('edit-title-' + id);
+  const dateEl = document.getElementById('edit-date-' + id);
+  if (!titleEl || !dateEl) return;
+
+  const title = titleEl.value.trim();
+  const deadline = dateEl.value;
+  if (!title) return;
+
+  const d = new Date(deadline + 'T12:00:00');
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const deadlineLabel = days[d.getDay()] + ' ' + months[d.getMonth()] + ' ' + d.getDate();
+
+  const job = appData.jobs.find(j => j.id === id);
+  if (job) {
+    job.title = title;
+    job.deadline = deadline;
+    job.deadlineLabel = deadlineLabel;
+  }
+  editingJobId = null;
+  render();
+  apiPost('update_job', { id, title, deadline, deadlineLabel });
 }
 
 function addJob() {
@@ -728,10 +808,12 @@ function addJob() {
   const deadline = dateInput.value;
   if (!title) return;
   titleInput.value = '';
+
   const d = new Date(deadline + 'T12:00:00');
   const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const deadlineLabel = `${days[d.getDay()]} ${months[d.getMonth()]} ${d.getDate()}`;
+  const deadlineLabel = days[d.getDay()] + ' ' + months[d.getMonth()] + ' ' + d.getDate();
+
   apiPost('add_job', { title, deadline, deadlineLabel }).then(() => loadData());
 }
 
@@ -742,14 +824,13 @@ function deleteJob(id) {
   apiPost('delete_job', { id });
 }
 
-// Utils
+// ===== Utils =====
 function esc(str) {
   const div = document.createElement('div');
-  div.textContent = str;
+  div.textContent = str || '';
   return div.innerHTML;
 }
 
-// Enter key handlers for add forms
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter') {
     if (document.activeElement.id === 'new-item-name') addItem();
